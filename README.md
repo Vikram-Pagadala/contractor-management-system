@@ -1,2 +1,76 @@
-# contractor-management-system
-Open-source contractor operations demo: fictional contractors, work orders, milestones and deadline/capacity monitoring. Static GitHub Pages, no real contracts or payments.
+# SiteOps — Contractor Management System
+
+![SiteOps logo](logo.svg)
+
+A dependency-free, browser-based contractor operations dashboard using fictional organizations and work orders. SiteOps demonstrates assignment capacity, operational deadlines and project milestones without a backend or authentication.
+
+## Features
+
+- Dashboard: active/scheduled/overdue open work orders, due-soon signals, completed work and contractor availability.
+- Fictional contractor directory shows open-order slots allocated.
+- Work order register displays target dates, operational status, milestone progress and filtering.
+- Order creation validates contractor ID, task type, calendar dates, date ordering, and capacity.
+- Milestone tracking updates metrics immediately and prevents premature completion.
+- Local browser persistence, validation of restored records and a confirmed reset.
+- Responsive layout, keyboard-accessible controls, visible focus and status announcements.
+
+## Ten core workflows
+
+| Workflow | Implemented action |
+|---|---|
+| Overview | Reference-date operational metrics |
+| Contractor registry | Fictional trade and allocation directory |
+| Capacity planning | Available slots and open-order allocation |
+| Work orders | Create and view validated orders |
+| Assignments | Reassign an open order if the target contractor has capacity |
+| Milestones | Mark or reopen completion checkpoints |
+| Status filters | Filter the registry by active, scheduled, overdue or completed |
+| Deadline watch | Review actual overdue and due-soon open order records |
+| Recurring maintenance | Configure 30-, 90- or 180-day follow-ups on completed orders; open a new synthetic maintenance order when due |
+| Operational reports | Download a local CSV snapshot and review new activity after changing assignments, milestones or reference dates |
+
+Secondary features include browser persistence, a confirmed reset, sample data, and a local chronological activity log. History records changes made during the demo using the chosen reference date; it does not reconstruct historical status and is not an immutable audit. Follow-ups never execute automatically: generate them from the due schedule manually. Creating one advances the schedule by the configured interval from the current reference date, skipping missed periods. Export includes only currently stored synthetic order fields.
+
+## Run locally
+
+From the repository root:
+
+```sh
+python -m http.server 8000
+```
+
+Visit http://localhost:8000/. No build or package installation is required. Select the initial fictional order WO-002 to see an overdue assignment; mark its final milestone complete to recover contractor capacity. Create an order using the now-available contractor, filter the register, refresh to verify storage, and reset to restore the synthetic sample.
+
+The reference date is an editable demonstration date for classifying work orders. Target-date status uses that date; completion records are current states rather than a historical event ledger. A completed order is terminal for status calculations unless a milestone is undone; undo is blocked when reopening would exceed contractor capacity. A due date is not an expired order until the reference date is later than the target. Open orders, including scheduled ones, consume capacity. No employee-hour estimation is provided.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U["Dashboard & forms"] --> A["Browser app controller"]
+  A --> M["Validated domain model"]
+  M --> A
+  A --> S[("Browser local storage")]
+```
+
+`index.html` is the static entry point, `styles.css` the visual layer, `model.js` the pure domain model, `app.js` handles rendering and storage, and `tests.test.js` tests state transition rules.
+
+## Develop and deploy
+
+Use Node.js 20 or later:
+
+```sh
+node --test tests.test.js
+node --check app.js
+node --check model.js
+```
+
+For GitHub Pages, configure the source as the default branch root folder. All assets use relative links and no build step is required.
+
+## Scope
+
+SiteOps is an educational reference prototype rather than an industrial contractor management platform. All contractor organizations, assignments and milestones are synthetic. Work orders are operational records only, not legally enforceable contracts or drafted legal documents. No payments, legal terms, user accounts, authentication, server synchronization or real-world workflows are implemented. Browser storage is not encrypted; do not enter private or real data. If persistence is unavailable, changes are held only in the page session.
+
+Suggest features and share feedback through GitHub Discussions, or report actual bugs via Issues. Potential future enhancements include event histories, richer scheduling, offline reporting and accessibility test automation. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+MIT © 2026 Vikram Pagadala — see [LICENSE](LICENSE).
