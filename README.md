@@ -2,12 +2,12 @@
 
 ![SiteOps logo](logo.svg)
 
-A dependency-free, browser-based contractor operations dashboard using fictional organizations and work orders. SiteOps demonstrates assignment capacity, operational deadlines and project milestones without a backend or authentication.
+A dependency-free, browser-based contractor operations dashboard using sample organizations and work orders. SiteOps demonstrates assignment capacity, operational deadlines and project milestones without a backend or authentication.
 
 ## Features
 
 - Dashboard: active/scheduled/overdue open work orders, due-soon signals, completed work and contractor availability.
-- Fictional contractor directory shows open-order slots allocated.
+- Sample contractor directory shows open-order slots allocated.
 - Work order register displays target dates, operational status, milestone progress and filtering.
 - Order creation validates contractor ID, task type, calendar dates, date ordering, and capacity.
 - Milestone tracking updates metrics immediately and prevents premature completion.
@@ -19,7 +19,7 @@ A dependency-free, browser-based contractor operations dashboard using fictional
 | Workflow | Implemented action |
 |---|---|
 | Overview | Reference-date operational metrics |
-| Contractor registry | Fictional trade and allocation directory |
+| Contractor registry | Sample trade and allocation directory |
 | Capacity planning | Available slots and open-order allocation |
 | Work orders | Create and view validated orders |
 | Assignments | Reassign an open order if the target contractor has capacity |
@@ -31,6 +31,10 @@ A dependency-free, browser-based contractor operations dashboard using fictional
 
 Secondary features include browser persistence, a confirmed reset, sample data, and a local chronological activity log. History records changes made during the demo using the chosen reference date; it does not reconstruct historical status and is not an immutable audit. Follow-ups never execute automatically: generate them from the due schedule manually. Creating one advances the schedule by the configured interval from the current reference date, skipping missed periods. Export includes only currently stored synthetic order fields.
 
+## Guided walkthrough
+
+A first-visit tour explains the implemented workflows. Skip it, navigate back/next, close with Escape, or reopen using **Help / Tour**. Read [the project-specific workspace guide](GUIDE.md) for a complete practice sequence.
+
 ## Run locally
 
 From the repository root:
@@ -39,7 +43,7 @@ From the repository root:
 python -m http.server 8000
 ```
 
-Visit http://localhost:8000/. No build or package installation is required. Select the initial fictional order WO-002 to see an overdue assignment; mark its final milestone complete to recover contractor capacity. Create an order using the now-available contractor, filter the register, refresh to verify storage, and reset to restore the synthetic sample.
+Visit http://localhost:8000/. No build or package installation is required. Select the initial sample order WO-002 to see an overdue assignment; mark its final milestone complete to recover contractor capacity. Create an order using the now-available contractor, filter the register, refresh to verify storage, and reset to restore the synthetic sample.
 
 The reference date is an editable demonstration date for classifying work orders. Target-date status uses that date; completion records are current states rather than a historical event ledger. A completed order is terminal for status calculations unless a milestone is undone; undo is blocked when reopening would exceed contractor capacity. A due date is not an expired order until the reference date is later than the target. Open orders, including scheduled ones, consume capacity. No employee-hour estimation is provided.
 
@@ -60,7 +64,7 @@ flowchart LR
 Use Node.js 20 or later:
 
 ```sh
-node --test tests.test.js
+node --test tests.test.js guide.test.cjs
 node --check app.js
 node --check model.js
 ```

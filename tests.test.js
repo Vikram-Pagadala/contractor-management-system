@@ -8,7 +8,7 @@ test('add rejects capacity, invalid IDs and impossible/reversed dates',()=>{
   assert.throws(()=>cms.add(added,o),/capacity/);
   assert.throws(()=>cms.add(s,{...o,due:'2026-02-31'}),/valid dates/);
   assert.throws(()=>cms.add(s,{...o,due:'2026-12-25'}),/valid dates/);
-  assert.throws(()=>cms.add(s,{...o,contractorId:'none'}),/valid fictional/);
+  assert.throws(()=>cms.add(s,{...o,contractorId:'none'}),/valid sample/);
 });
 test('deadline status and capacity recover on completion',()=>{
   const s=cms.seed();assert.equal(cms.status(cms.getOrder(s,'WO-002'),s.asOf),'Overdue');assert.equal(cms.allocated(s,'ct2'),1);
@@ -62,4 +62,12 @@ test('history records transitions and CSV is an accurate snapshot',()=>{
   assert.match(csv,/"WO-002","Fjord Engineering","System upgrade","2026-12-01","2026-12-20","Completed","3","3"/);
   assert.equal(csv.trim().split('\r\n').length,5);
   assert.deepEqual(cms.restore(JSON.stringify(done)),done);
+});
+test('overview chart counts reconcile and respond to completions',()=>{
+ const s=cms.seed(),data=cms.chartData(s),dash=cms.dashboard(s);
+ assert.equal(data.statuses.reduce((n,r)=>n+r[1],0),dash.total);
+ assert.equal(data.deadlines.reduce((n,r)=>n+r[1],0),dash.active+dash.scheduled+dash.overdue);
+ assert.ok(data.capacity.every(c=>c.used<=c.total));
+ const done=cms.toggle(s,'WO-002',2,true);assert.equal(cms.chartData(done).statuses.find(r=>r[0]==='Completed')[1],dash.completed+1);
+ assert.equal(cms.chartData(done).capacity.find(c=>c.name==='Fjord Engineering').used,0);
 });

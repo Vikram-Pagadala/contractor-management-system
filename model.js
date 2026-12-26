@@ -54,7 +54,7 @@
     const d=new Date(value+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);
   }
   function add(state,{contractorId,title,start,due}){
-    if(!find(contractorId)||!taskTypes.includes(title))throw new Error('Choose a valid fictional contractor and task type.');
+    if(!find(contractorId)||!taskTypes.includes(title))throw new Error('Choose a valid sample contractor and task type.');
     if(!date(start)||!date(due)||start>due)throw new Error('Enter valid dates; target must be on or after start.');
     if(allocated(state,contractorId)>=find(contractorId).capacity)throw new Error('Contractor has no open-order capacity.');
     const next=clone(state), max=next.orders.reduce((n,o)=>Math.max(n,Number(o.id.slice(3))),0);
@@ -121,5 +121,12 @@
     totals.available=contractors.filter(c=>allocated(state,c.id)<c.capacity).length;
     return totals;
   }
-  return {contractors:clone(contractors),taskTypes:[...taskTypes],milestoneNames:[...milestoneNames],seed,restore,validate,add,toggle,asOf,status,allocated,dashboard,dayDiff,getOrder,reassign,configureFollowUp,generateFollowUp,csv};
+  function chartData(state){
+    const d=dashboard(state);
+    const open=state.orders.filter(o=>status(o,state.asOf)!=='Completed');
+    return {statuses:[['Scheduled',d.scheduled],['Active',d.active],['Overdue',d.overdue],['Completed',d.completed]],
+      capacity:contractors.map(c=>({name:c.name,used:allocated(state,c.id),total:c.capacity})),
+      deadlines:[['Overdue',d.overdue],['Due in 7 days',d.dueSoon],['Later',open.length-d.overdue-d.dueSoon]]};
+  }
+  return {chartData,contractors:clone(contractors),taskTypes:[...taskTypes],milestoneNames:[...milestoneNames],seed,restore,validate,add,toggle,asOf,status,allocated,dashboard,dayDiff,getOrder,reassign,configureFollowUp,generateFollowUp,csv};
 });
