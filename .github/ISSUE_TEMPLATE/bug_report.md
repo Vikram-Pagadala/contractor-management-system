@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a reproducible defect in the demo
+about: Report actual unexpected application behavior
 labels: bug
 ---
 
@@ -8,8 +8,8 @@ labels: bug
 
 **Actual behavior**
 
-**Steps to reproduce with fictional demo records**
+**Steps to reproduce using sample data**
 
-**Browser and device**
+**Browser and operating system**
 
-Please do not include real personal information, credentials, or secrets. For ideas and feature suggestions, use GitHub Discussions.
+Please avoid real contractor details or confidential records.
