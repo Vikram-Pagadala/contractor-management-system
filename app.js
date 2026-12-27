@@ -71,7 +71,7 @@ $('as-of').addEventListener('change',e=>{try{update(cms.asOf(state,e.target.valu
 $('filter').addEventListener('change',register);
 $('selected').addEventListener('change',e=>{selected=e.target.value;tracker();$('selected').focus();});
 $('create-form').addEventListener('submit',e=>{e.preventDefault();try{const next=cms.add(state,{contractorId:$('contractor').value,title:$('task').value,start:$('start').value,due:$('due').value});selected=next.orders.at(-1).id;update(next,'Work order created.');}catch(err){notice(err.message,true);}});
-$('reset').addEventListener('click',()=>{if(window.confirm('Reset all sample assignment records and milestones?')){selected='';$('filter').value='';const next=cms.seed();$('start').value=next.asOf;$('due').value='2027-01-15';update(next,'Demo reset.');}});
+$('reset').addEventListener('click',()=>{if(window.confirm('Reset all sample assignment records and milestones?')){selected='';$('filter').value='';const next=cms.seed();$('start').value=next.asOf;$('due').value='2027-01-15';update(next,'Records reset.');}});
 opts($('assign-contractor'),cms.contractors.map(c=>[c.id,c.name]));
 $('reassign-form').addEventListener('submit',e=>{e.preventDefault();try{update(cms.reassign(state,$('assign-order').value,$('assign-contractor').value),'Assignment updated.');}catch(err){notice(err.message,true);}});
 $('schedule-form').addEventListener('submit',e=>{e.preventDefault();try{update(cms.configureFollowUp(state,$('schedule-order').value,Number($('interval').value)),'Follow-up configured.');}catch(err){notice(err.message,true);}});

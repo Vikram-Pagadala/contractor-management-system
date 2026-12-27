@@ -78,3 +78,10 @@ SiteOps is an educational reference prototype rather than an industrial contract
 Suggest features and share feedback through GitHub Discussions, or report actual bugs via Issues. Potential future enhancements include event histories, richer scheduling, offline reporting and accessibility test automation. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 MIT © 2026 Vikram Pagadala — see [LICENSE](LICENSE).
+
+
+## Workspace access and scheduling
+
+Open the site and sign in with the public credentials shown on its entrance screen: `admin@siteops.com` / `Admin#3696`. This is a browser-local sample-access flow, not genuine authentication or authorization; all source and sample data are public. Do not reuse this password or enter personal, confidential or production records.
+
+Use the appointment panel to choose a service, location, date and free half-hour slot, then schedule or cancel it. Appointment changes stay in this browser. The selectable map is illustrative, with no real addresses or external service requests. Dashboard values remain derived from sample data, not invented operational figures.

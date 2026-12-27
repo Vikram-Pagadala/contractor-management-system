@@ -40,5 +40,6 @@
    },60);
  });
  dialog.addEventListener('close',()=>{remember();const focus=opener&&opener!==document.body&&opener.isConnected?opener:trigger;focus?.focus();});
- if(!seen())open();
+ if(!seen()&&!document.body?.classList?.contains('workspace-locked'))open();
+ document.addEventListener?.('workspace:opened',()=>{if(!seen())open();});
 })();

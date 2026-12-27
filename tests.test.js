@@ -1,3 +1,4 @@
+require('./workspace.test.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),cms=require('./model.js');
 test('seed produces meaningful operational metrics',()=>{
   assert.deepEqual(cms.dashboard(cms.seed()),{total:4,active:1,overdue:1,scheduled:1,completed:1,dueSoon:0,available:2});
