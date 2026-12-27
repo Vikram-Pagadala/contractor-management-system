@@ -29,7 +29,7 @@ test('walkthrough opens on first visit, supports steps, dismiss, and reopen',()=
   get('next').click();assert.match(get('progress').textContent,/Step 2 of 6/);
   get('back').click();assert.match(get('progress').textContent,/Step 1 of 6/);
   get('skip').click();assert.equal(get('').open,false);
-  assert.equal(b.storage.size,1);assert.match([...b.storage.keys()][0],/^workspace-guide-seen-v1:/);
+  assert.equal(b.storage.size,1);assert.match([...b.storage.keys()][0],/^workspace-guide-seen-v2:/);
   const revisit=boot(b.storage);assert.equal(revisit.elements.get('workspace-guide').open,false);
   get('open').click();assert.equal(get('').open,true);assert.match(get('title').textContent,/Welcome/);
   get('next').click();get('explore').click();assert.equal(get('').open,false);assert.ok(b.window.location.hash);
