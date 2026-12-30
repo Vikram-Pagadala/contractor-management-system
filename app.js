@@ -6,7 +6,7 @@ const find=id=>cms.contractors.find(c=>c.id===id);
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==null&&text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 function opts(el,choices){el.replaceChildren(...choices.map(([value,label])=>{const o=node('option',label);o.value=value;return o;}));}
 function notice(msg,error=false){$('status').textContent=msg;$('status').className='notice'+(error?' error':'');}
-function update(next,msg){state=next;let persisted=true;try{localStorage.setItem(key,JSON.stringify(state));}catch(_){persisted=false;}render();notice(msg+(persisted?'':' Changes persist only in this tab.'));}
+function update(next,msg){state=next;let persisted=true;try{localStorage.setItem(key,JSON.stringify(state));}catch(_){persisted=false;}render();notice(msg+(persisted?'':' Changes persist only in this tab.'));globalThis.PortfolioMotion?.feedback($('status'),persisted?'success':'info');}
 
 function insight(title,detail){
  const panel=node('section',null,'insight-card');
