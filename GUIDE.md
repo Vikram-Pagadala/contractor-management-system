@@ -2,6 +2,8 @@
 
 Explore contractor operations using sample organizations and work orders. Changes stay in this browser; no legal contract drafting, payments or production system connection.
 
+On the entrance screen, choose **Fill account details** under Shared sample account, then **Open sample workspace →**. The sample account does not provide real authentication or authorization.
+
 On your first visit, the site opens the optional accessible walkthrough. Choose Start tour, use Next/Back, or select Explore to navigate to that workflow; Skip tour, Close, and Escape dismiss it. After dismissal this browser remembers your preference where storage is available. Reopen at any time with **Help / Tour**; no sample records are modified by the guide.
 
 ## Dashboard visuals
