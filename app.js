@@ -65,7 +65,8 @@ function detailed(){
  if(!items.length){const row=node('tr'),cell=node('td','No activity recorded yet. Changes will appear here.');cell.colSpan=4;row.append(cell);history.append(row);}
  items.forEach(h=>{const row=node('tr');row.append(node('td',h.date),node('td',h.orderId),node('td',h.kind),node('td',h.detail));history.append(row);});
 }
-function render(){$('as-of').value=state.asOf;metrics();register();tracker();directory();detailed();}
+const reportFilters={};
+function render(){$('as-of').value=state.asOf;metrics();register();tracker();directory();detailed();globalThis.ReportKit?.mount($('rk-mount'),globalThis.ContractorReports(state,cms),reportFilters);}
 opts($('contractor'),cms.contractors.map(c=>[c.id,c.name]));opts($('task'),cms.taskTypes.map(t=>[t,t]));$('start').value=state.asOf;$('due').value='2027-01-15';
 $('as-of').addEventListener('change',e=>{try{update(cms.asOf(state,e.target.value),'Reference date updated.');}catch(err){render();notice(err.message,true);}});
 $('filter').addEventListener('change',register);

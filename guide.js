@@ -7,7 +7,7 @@
  ['Create and assign work','Click the Task type selector and complete the start and target dates before pressing Create work order. The guide never submits a record.','create','task type','#task'],
  ['Update milestones and status','Click the highlighted work-order selector to open milestones. Completion changes only when you deliberately tick a milestone.','tracker','work-order selector','#selected'],
  ['Plan recurring maintenance','Click the Interval selector to choose a 30-, 90- or 180-day follow-up for a completed order.','recurring','interval selector','#interval'],
- ['Review activity and export reports','Click Download sample CSV if desired. The guide never automatically triggers exports.','reports','CSV export','#export']
+ ['Review activity and export reports','Choose the Report selector. Set inclusive dates and other filters, then click Apply filters before Download CSV or Print / Save as PDF. The guide never downloads automatically.','reports','report selector','#rk-kind']
  ];
  const brand="SiteOps";
  const intro="Explore contractor operations using sample organizations and work orders. Changes stay in this browser; no legal contract drafting, payments or production system connection.";

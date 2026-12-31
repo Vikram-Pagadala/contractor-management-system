@@ -110,7 +110,7 @@
     return log(next,id,'Follow-up created',generated.id+' opened; next occurrence '+next.recurring.find(r=>r.orderId===id).next);
   }
   function csv(state){
-    const cell=v=>'"'+String(v).replace(/"/g,'""')+'"';
+    const cell=v=>{let s=String(v??'');if(typeof v!=='number'&&/^[\s\uFEFF]*[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};;
     return [['Reference date','Order','Contractor','Task','Start','Target','Status','Milestones completed','Milestones total'],
       ...state.orders.map(o=>[state.asOf,o.id,find(o.contractorId).name,o.title,o.start,o.due,status(o,state.asOf),o.done.length,milestoneNames.length])]
       .map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';

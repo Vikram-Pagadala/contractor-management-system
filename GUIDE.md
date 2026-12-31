@@ -35,3 +35,6 @@ Open the sample workspace and choose **Staff & payroll** near the top of the wor
 4. **Payroll:** choose a date range and calculate illustrative gross pay from scheduled minutes and the current sample hourly rate, rounded per employee. This is not attendance verification, statutory payroll, a payslip, a shared HR database, or an actual payment.
 
 The workforce area is browser-local and separate from other record models, including existing staff or payroll records. Use fictional labels and amounts; do not enter real employee information. Reset only workforce sample records from the staff workspace. For a dedicated payroll workflow, explore [PayLedger](https://vikram-pagadala.github.io/payroll-management-system/). Send feature ideas through this project's GitHub Discussions.
+
+## Reports & exports
+Scroll to **Operational reports** and select Work orders (target date), Activity events (reference date), or Recurring maintenance (next date). Enter inclusive dates, status, group or search, then select **Apply filters**. Download the matching CSV or select **Print / Save as PDF**; **Reset filters** restores all records. The separately labeled legacy button exports the unfiltered work-order snapshot. Work orders have no monetary fields; the workforce payroll workspace remains separate.
