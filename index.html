@@ -83,6 +83,17 @@ body :is(.apple-bar,.topbar) button{border-radius:10px}
 @media(max-width:767px){body #workspace-login{grid-template-columns:minmax(0,1fr)!important;max-width:680px;padding:12px;gap:0!important;margin:auto;align-content:start;min-height:0!important}body #workspace-login .workspace-intro{padding:24px;border-radius:20px 20px 0 0!important;gap:12px}body #workspace-login .workspace-intro ul,body #workspace-login .workspace-intro .workspace-art{display:none!important}body #workspace-login .workspace-entry{padding:24px 20px;border-radius:0 0 20px 20px!important}body .workspace-login-card #workspace-login-title{font-size:1.45rem!important}body .workspace-login-card > .apple-login-appearance{margin-top:14px}body .workspace-login-card #workspace-login-form label{margin-block:7px}body :is(.welcome-hero,.hero) {padding:20px!important}body :is(.welcome-hero,.hero) h1{font-size:1.85rem!important}}
 body.apple-siteops:not(.workspace-locked)>header{justify-content:flex-start;gap:8px!important}body.apple-siteops:not(.workspace-locked)>header>.badge{margin-inline-end:auto}body.apple-siteops .apple-rail a{color:var(--a-text)!important}body.apple-siteops .apple-rail a[aria-current]{color:var(--a-accent)!important}body.apple-siteops #workspace-guide-open{background:var(--a-surface)!important;color:var(--a-text)!important;border:1px solid var(--a-line)!important}body.apple-siteops .hero-visual a{white-space:normal;max-width:100%}body.apple-siteops .hero-visual{min-width:0}
 html body.apple-siteops #workspace-login .workspace-intro{background:var(--ui-brand-gradient)!important;color:#f8fbff!important}html body.apple-siteops #workspace-login .workspace-intro :is(h1,h2,p,small,strong,.workspace-kicker,.workspace-brand,.workspace-brand span,.workspace-brand strong){color:#f8fbff!important}
+
+/* Status badges: readable, compact semantic pills in both appearances. */
+html body.apple-siteops .status.completed,html body.apple-siteops .status.active,html body.apple-siteops .status.scheduled,html body.apple-siteops .status.overdue{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:5px;min-height:28px;padding:5px 10px!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-size:.78rem!important;font-weight:650!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:normal!important;max-width:100%}
+html body.apple-siteops .status.completed{background:#e2f2e8!important;color:#245736!important}
+html[data-appearance=dark] body.apple-siteops .status.completed{background:#1f3d2c!important;color:#b9e5c6!important}
+html body.apple-siteops .status.active{background:#dfeefb!important;color:#174f83!important}
+html[data-appearance=dark] body.apple-siteops .status.active{background:#183c5a!important;color:#b8deff!important}
+html body.apple-siteops .status.scheduled{background:#fff1cf!important;color:#725216!important}
+html[data-appearance=dark] body.apple-siteops .status.scheduled{background:#4b391c!important;color:#ffe3a7!important}
+html body.apple-siteops .status.overdue{background:#fbe2de!important;color:#8b332c!important}
+html[data-appearance=dark] body.apple-siteops .status.overdue{background:#492a29!important;color:#ffb7b0!important}
 </style></head>
 <body class="workspace-locked">
 <div id="workspace-login" role="main" aria-labelledby="workspace-login-title">
