@@ -1,0 +1,56 @@
+/* Dentora visual language: domain-specific surfaces, typography, gradient, navigation and component rhythm. */
+@media screen{
+:root{--a-bg:#f2f6f7;--a-surface:#ffffff;--a-text:#203746;--a-muted:#536b79;--a-accent:#315e75;--a-line:#d9e8ee;--a-soft:#e0ebf0;--a-button-text:#ffffff;--a-glass:rgba(255,255,255,.94);--ui-panel-edge:var(--a-line);--ui-soft-depth:0 12px 36px #183f5610;--ui-brand-gradient:linear-gradient(130deg,#153648,#28647c 75%,#37788e);--ui-hero-ink:#d5edf4;--a-shadow:var(--ui-soft-depth);--ink:var(--a-text);--muted:var(--a-muted);--accent:var(--a-accent);--accent-light:var(--a-soft);--line:var(--a-line);--paper:var(--a-surface);--cream:var(--a-surface);--back:var(--a-bg);--shadow:var(--ui-soft-depth);color-scheme:light}
+:root[data-theme=dark]{--a-bg:#111c24;--a-surface:#1b2b36;--a-text:#edf5fa;--a-muted:#abc2ce;--a-accent:#9ed3e7;--a-line:#354c59;--a-soft:#263e4b;--a-button-text:#142832;--a-glass:rgba(27,43,54,.94);--ui-panel-edge:var(--a-line);--ui-soft-depth:0 12px 32px #0003;color-scheme:dark}
+html body.apple-siteops{line-height:1.5;font-size:15px;overflow-wrap:anywhere}
+html body.apple-siteops :is(.apple-rail,.sidebar,.apple-bottom){background:var(--a-surface)!important;border-color:var(--a-line)!important;backdrop-filter:none}
+html body.apple-siteops :is(.apple-rail,.sidebar) :is(.brand,.apple-brand){margin-bottom:10px;letter-spacing:-.02em}
+html body.apple-siteops :is(.apple-rail,.sidebar) nav a,html body.apple-siteops .apple-rail>a:not(.apple-brand){min-height:44px;line-height:1.3;gap:11px;border-radius:11px;font-size:.9rem}
+html body.apple-siteops :is(.apple-rail,.sidebar,.apple-bottom) a[aria-current]{background:var(--a-soft)!important;color:var(--a-accent)!important;font-weight:750}
+html body.apple-siteops :is(.apple-rail,.sidebar) a:hover{background:var(--a-soft);color:var(--a-accent)!important}
+html body.apple-siteops :is(.topbar,header):not(dialog header){border-color:var(--a-line)!important}
+html body.apple-siteops :is(.topbar,body>header){backdrop-filter:blur(14px)}
+html body.apple-siteops main h1{font-size:clamp(1.75rem,3.6vw,2.8rem);letter-spacing:-.042em;line-height:1.12}
+html body.apple-siteops main h2,html body.apple-siteops #rk-mount h2{font-size:clamp(1.18rem,2vw,1.5rem);letter-spacing:-.026em;line-height:1.2}
+html body.apple-siteops main h3{letter-spacing:-.014em;line-height:1.3}
+html body.apple-siteops :is(.eyebrow,.welcome-kicker,.workspace-kicker){font-size:.73rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+html body.apple-siteops :is(.metric,.stat,.panel,.card,.insight-card,.workflow,.contractor,.welcome-strip,.shortcuts a,#appointment-panel){border:1px solid var(--a-line)!important;border-radius:20px!important;box-shadow:var(--ui-soft-depth)!important;background:var(--a-surface)!important;color:var(--a-text)!important;min-width:0}
+html body.apple-siteops :is(.metric,.stat){padding:clamp(15px,2.2vw,22px)!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px}
+html body.apple-siteops :is(.metric,.stat) strong{font-size:clamp(1.55rem,2.6vw,2.15rem)!important;font-weight:760;letter-spacing:-.044em;line-height:1.14;max-width:100%;overflow-wrap:anywhere;margin-block:4px}
+html body.apple-siteops :is(.metric,.stat) small{font-size:.78rem;line-height:1.5;margin-top:auto}
+html body.apple-siteops :is(.stats,.metrics,.insights,.grid){gap:clamp(12px,1.5vw,20px)}
+html body.apple-siteops :is(.hero,.welcome-hero){position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,32px);background:var(--ui-brand-gradient)!important;color:white!important;border:0!important;border-radius:24px!important;padding:clamp(24px,3.5vw,44px)!important;min-height:180px;box-shadow:none!important}
+html body.apple-siteops :is(.hero,.welcome-hero)::after,html body.apple-siteops :is(.workspace-intro,.entry-overview)::after{content:"";position:absolute;right:-140px;bottom:-190px;width:350px;height:350px;border:40px solid #ffffff13;border-radius:50%;pointer-events:none;z-index:-1}
+html body.apple-siteops :is(.hero,.welcome-hero) :is(h1,h2,h3){color:#fff!important;font-size:clamp(1.8rem,3.7vw,2.7rem)!important;letter-spacing:-.04em;line-height:1.12;margin:7px 0 12px}
+html body.apple-siteops :is(.hero,.welcome-hero,.workspace-intro,.entry-overview) :is(p,small,.eyebrow,.welcome-kicker,.workspace-kicker){color:var(--ui-hero-ink)!important}
+html body.apple-siteops :is(.hero,.welcome-hero) a{position:relative;z-index:1;background:#ffffff17!important;border:1px solid #ffffff66!important;border-radius:11px!important;color:#fff!important;min-height:44px;display:inline-flex;justify-content:center;align-items:center;font-weight:700;padding:8px 14px;text-decoration:none}
+html body.apple-siteops :is(.hero,.welcome-hero) img{object-fit:contain;max-width:100%;height:auto;position:relative;z-index:1}
+html body.apple-siteops :is(.workspace-intro,.entry-overview){position:relative;isolation:isolate;overflow:hidden;background:var(--ui-brand-gradient)!important;padding:clamp(26px,4.2vw,54px)!important;color:white!important}
+html body.apple-siteops :is(.workspace-intro,.entry-overview) h1{font-size:clamp(2rem,4vw,3.25rem)!important;letter-spacing:-.05em;line-height:1.12;margin-block:14px}
+html body.apple-siteops .dentora-features{display:grid;list-style:none;counter-reset:features;padding:0;margin:20px 0 0;gap:0}
+html body.apple-siteops .dentora-features li{counter-increment:features;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;column-gap:12px;padding:13px 0!important;margin:0!important;border:0!important;border-top:1px solid #ffffff3d!important;border-radius:0!important;background:transparent!important;text-align:left}
+html body.apple-siteops .dentora-features li::before{content:"0" counter(features);grid-row:1/3;font-size:1.3rem;font-weight:750;color:var(--ui-hero-ink)}
+html body.apple-siteops .dentora-features strong{font-size:.95rem;color:white!important;line-height:1.2}
+html body.apple-siteops .dentora-features small{font-size:.79rem;line-height:1.4;color:var(--ui-hero-ink)!important}
+html body.apple-siteops :is(.workspace-entry,.entry-card){background:var(--a-surface)!important;border:1px solid var(--a-line)!important;box-shadow:var(--ui-soft-depth)!important}
+html body.apple-siteops :is(.workspace-entry,.entry-card) :is(h2,#workspace-login-title){font-size:clamp(1.4rem,2.3vw,1.8rem)!important;line-height:1.2;letter-spacing:-.035em}
+html body.apple-siteops .workspace-account{background:var(--a-soft)!important;border-color:var(--a-line)!important;border-radius:13px!important}
+html body.apple-siteops :is(.workspace-entry,.entry-card) :is(input,select){background:var(--a-surface)!important;color:var(--a-text)!important}
+html body.apple-siteops :is(.workspace-entry,.entry-card) button[type=submit]{background:var(--a-accent)!important;color:var(--a-button-text)!important;border-color:var(--a-accent)!important;font-weight:750}
+html body.apple-siteops :is(.report-kit,.wa-drafts-card,.wf-mount){border-color:var(--a-line)!important;background:var(--a-surface)!important;color:var(--a-text)!important;border-radius:18px!important;min-width:0;max-width:100%}
+html body.apple-siteops .rk-stat{background:var(--a-soft)!important}
+html body.apple-siteops :is(.insight-track,.chart-bar,.progress){border-radius:99px;background:var(--a-soft)!important;overflow:hidden}
+html body.apple-siteops :is(.insight-fill,.chart-bar span,.progress span){background:var(--a-accent)!important;border-radius:99px}
+html body.apple-siteops :is(.tablewrap,.table-wrap,.rk-table-wrap){max-width:100%;min-width:0;overflow:auto}
+html body.apple-siteops :is(th,td){border-color:var(--a-line);padding:12px 10px;line-height:1.45}
+html body.apple-siteops th{background:var(--a-surface)!important;color:var(--a-muted)!important}
+html body.apple-siteops dialog{background:var(--a-surface)!important;color:var(--a-text)!important;border-color:var(--a-line)!important;box-shadow:0 22px 80px #0005!important}
+html body.apple-siteops :is(dialog .dialog-head,dialog .dialog-top,dialog .actions,dialog .dialog-actions){gap:12px;flex-wrap:wrap}
+html body.apple-siteops :is(button,input,select,textarea,a):focus-visible{outline:3px solid var(--a-accent)!important;outline-offset:3px}
+html body.apple-siteops :is(button,input,select,textarea){min-height:44px;max-width:100%}
+html body.apple-siteops :is(input[type=checkbox],input[type=radio]){min-height:20px}
+@media(min-width:1024px){html body.apple-siteops:not(.apple-collapsed) .apple-rail{width:235px}html body.apple-siteops:not(.workspace-locked):not(.apple-collapsed){padding-left:235px}html body.apple-fieldwork:not(.apple-collapsed) .shell{grid-template-columns:235px minmax(0,1fr)!important}html body.apple-fieldwork:not(.apple-collapsed) .sidebar{width:235px!important}}
+@media(max-width:767px){html body.apple-siteops :is(.hero,.welcome-hero){padding:22px!important;min-height:0;gap:12px;align-items:flex-start;flex-direction:column}html body.apple-siteops :is(.hero,.welcome-hero) img{max-width:130px;max-height:96px}html body.apple-siteops .hero-visual{min-width:0;max-width:100%}html body.apple-siteops :is(.workspace-intro,.entry-overview){padding:24px!important}html body.apple-siteops :is(.metric,.stat){padding:14px!important}html body.apple-siteops :is(.metric,.stat) strong{font-size:1.6rem!important}html body.apple-siteops .dentora-features{display:none!important}html body.apple-siteops :is(.rk-controls,.apple-tools){gap:6px}html body.apple-siteops :is(.tablewrap,.table-wrap,.rk-table-wrap){min-width:0}html body.apple-siteops .rk-output td{padding:7px 5px}}
+}
+@media screen{html body.apple-siteops #workspace-login .workspace-art{display:none!important}html body.apple-siteops #workspace-login .workspace-brand img{width:66px;height:66px}html body.apple-siteops #workspace-login .workspace-brand{font-weight:760;gap:12px;letter-spacing:-.03em}html body.apple-siteops .hero{margin:18px 0 24px!important}html body.apple-siteops .hero-visual img{max-width:225px;max-height:140px}html body.apple-siteops .hero-visual{max-width:240px}html body.apple-siteops #overview{scroll-margin-top:90px}html body.apple-siteops .metrics{margin-block:16px}html body.apple-siteops .wa-drafts-card,html body.apple-siteops .wf-mount{margin:10px 0}html body.apple-siteops main{padding:clamp(16px,2.6vw,36px)}@media(max-width:767px){html body.apple-siteops .hero-visual{flex-direction:row;align-items:center;justify-content:space-between;width:100%;max-width:none;gap:10px}html body.apple-siteops .hero-visual img{max-width:100px;max-height:70px}html body.apple-siteops main{padding:14px}}}
+@media screen{html body.apple-siteops :is(button,input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:12px}}
